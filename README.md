@@ -1,101 +1,61 @@
-# Sleepy Panda Admin (P2–P4)
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Project ini dibuat mengikuti requirement pada dokumen UAS (mulai dari nomor 2–4, nomor 1 diabaikan).
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## Tech Stack
-- Laravel 10
-- Bootstrap 5 (CDN, tanpa build step)
-- Chart.js (CDN)
-- Laravel Passport (OAuth2)
-- Firebase PHP-JWT (HS256, exp 30 menit)
+## About Laravel
 
-## Cara Menjalankan (Paling Mudah)
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-### 1) Install dependensi
-Pastikan laptop Anda punya:
-- PHP >= 8.1
-- Composer
-- MySQL/MariaDB (disarankan sesuai dokumen) **atau** SQLite (opsional)
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-### 2) Setup project
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-```
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-### 3) Setup database (MySQL sesuai dokumen)
-1. Buat database: `sleepypanda`
-2. Atur `.env`:
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=sleepypanda
-DB_USERNAME=root
-DB_PASSWORD=
-```
+## Learning Laravel
 
-Lalu jalankan:
-```bash
-php artisan migrate --seed
-```
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-### 4) (Opsional) Setup Passport (OAuth2)
-Untuk endpoint Passport agar aktif:
-```bash
-php artisan passport:install
-```
+You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
 
-### 5) Jalankan server
-```bash
-php artisan serve
-```
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-Buka:
-- http://127.0.0.1:8000
+## Laravel Sponsors
 
-## Akun Default (Seeder)
-- Email: `anthony@gmail.com`
-- Password: `admin12345`
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-## Validasi yang Diimplementasikan (P2)
-- Login:
-  - username/email & password tidak boleh kosong → `username/password incorrect`
-  - username harus format email & tidak boleh domain `@ganteng.com` → `username/password incorrect`
-  - password minimal 8 karakter → `username/password incorrect`
-  - jika format sudah valid tapi password salah / akun tidak ada → diarahkan ke halaman **Forgot Password**
-- Register:
-  - tombol **Daftar** nonaktif jika input tidak valid
-  - username/email format tidak valid atau domain `@ganteng.com` → `username/password incorrect`
-  - password minimal 8 karakter → tombol nonaktif + pesan
-- Forgot password:
-  - email kosong → `email tidak boleh kosong`
-  - email format salah / tidak terdaftar → `Email Anda Salah`
-  - mengirim **password (hasil decrypt)** + **OTP** via email (SMTP)
+### Premium Partners
 
-> Default mailer = `log`, jadi email akan masuk ke `storage/logs/laravel.log`.
-> Jika ingin benar-benar kirim via SMTP, isi `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, dll di `.env`.
+- **[Vehikl](https://vehikl.com)**
+- **[Tighten Co.](https://tighten.co)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Redberry](https://redberry.international/laravel-development)**
+- **[Active Logic](https://activelogic.com)**
 
-## API (JWT HS256 exp 30 menit)
-- POST `/api/jwt/login`  
-  Body JSON: `{ "email": "...", "password": "..." }`  
-  Response: `{ access_token, expires_in }`
-- GET `/api/jwt/me`  
-  Header: `Authorization: Bearer <token>`
+## Contributing
 
-Contoh:
-```bash
-curl -X POST http://127.0.0.1:8000/api/jwt/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"anthony@gmail.com","password":"admin12345"}'
-```
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## API (Passport)
-- POST `/api/passport/token` (menghasilkan personal access token)
-- GET `/api/passport/me` (butuh bearer token passport)
+## Code of Conduct
 
-> Pastikan sudah menjalankan `php artisan passport:install`.
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Catatan Keamanan
-Sesuai requirement dokumen, password disimpan di kolom `hashed_password` **namun** di project ini disimpan dalam bentuk **encrypted string** agar bisa di-decrypt saat login (dokumen meminta proses decrypt).
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
